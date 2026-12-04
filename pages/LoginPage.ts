@@ -24,6 +24,7 @@ export class LoginPage {
   }
 
   private async fillPasswordStep(password: string) {
+    // evaluate(..) is used here to hide the password in the test report
     await test.step(
       "Fill password with ********",
       async () => {
