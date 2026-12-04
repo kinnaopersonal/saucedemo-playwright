@@ -5,7 +5,10 @@ export const ERROR_USER = "error_user";
 export const VISUAL_USER = "visual_user";
 export const PERFORMANCE_GLITCH_USER = "performance_glitch_user";
 
-const MASTER_PASSWORD = "secret_sauce";
+const MASTER_PASSWORD = process.env.SAUCEDEMO_PASSWORD;
+if (!MASTER_PASSWORD) {
+  throw new Error("SAUCEDEMO_PASSWORD is not set.");
+}
 
 export const invalidLoginData = [
   {

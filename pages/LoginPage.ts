@@ -1,4 +1,4 @@
-import { Page, Locator } from "@playwright/test";
+import test, { Page, Locator } from "@playwright/test";
 
 export class LoginPage {
   readonly usernameInput: Locator;
@@ -19,7 +19,27 @@ export class LoginPage {
 
   async login(username: string, password: string) {
     await this.usernameInput.fill(username);
-    await this.passwordInput.fill(password);
+    await this.fillPasswordStep(password);
     await this.loginButton.click();
+  }
+
+  private async fillPasswordStep(password: string) {
+    await test.step(
+      "Fill password with ********",
+      async () => {
+        await this.passwordInput.evaluate(
+          (el: HTMLInputElement, value: string) => {
+            const setter = Object.getOwnPropertyDescriptor(
+              HTMLInputElement.prototype,
+              "value",
+            )!.set!;
+            setter.call(el, value);
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+          },
+          password,
+        );
+      },
+      { box: true },
+    );
   }
 }
