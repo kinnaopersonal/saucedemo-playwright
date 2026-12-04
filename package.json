@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -12,6 +14,7 @@
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
     "dotenv": "^18.0.10",
-    "prettier": "3.10.1"
+    "prettier": "3.10.1",
+    "typescript": "^7.0.2"
   }
 }
